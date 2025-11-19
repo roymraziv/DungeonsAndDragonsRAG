@@ -42,25 +42,25 @@ export function InputArea({ onSend, disabled }: InputAreaProps) {
   };
 
   return (
-    <div className="border-t border-border p-4">
+    <div className="border-t border-border p-4 bg-background">
       <div className="max-w-3xl mx-auto">
-        <div className="relative">
+        <div className="relative flex items-end gap-2">
           <textarea
             ref={textareaRef}
             value={input}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
             disabled={disabled}
-            className="w-full px-4 py-3 pr-12 bg-input text-foreground border border-input focus:border-ring focus:outline-none resize-none min-h-[48px] max-h-[150px]"
+            className="flex-1 px-4 py-3 bg-input text-foreground border border-input focus:border-ring focus:outline-none resize-none min-h-[52px] max-h-[150px] overflow-y-auto"
             rows={1}
             placeholder="Ask about spells, monsters, classes, rules..."
           />
           <button
             onClick={handleSend}
             disabled={!input.trim() || disabled}
-            className="absolute right-2 bottom-2 p-2 bg-primary hover:bg-primary/80 text-primary-foreground transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-shrink-0 h-[52px] w-[52px] bg-primary hover:bg-primary/80 text-primary-foreground transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
           >
-            <Send className="w-4 h-4" />
+            <Send className="w-5 h-5" />
           </button>
         </div>
         <div className="mt-2 text-xs text-muted-foreground text-center">

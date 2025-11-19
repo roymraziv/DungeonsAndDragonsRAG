@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { UserPlus } from 'lucide-react';
+import { Header } from '@/components/layout/Header';
 
 export default function RegisterPage() {
   const [formData, setFormData] = useState({
@@ -60,18 +61,15 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block mb-4">
-            <h1 className="text-3xl font-bold text-foreground font-heading">
-              D&D 2e RAG
-            </h1>
-          </Link>
-          <h2 className="text-xl text-foreground mb-2">Create Your Account</h2>
-          <p className="text-muted-foreground">Join us and start your adventure</p>
-        </div>
+    <>
+      <Header />
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 pt-24">
+        <div className="w-full max-w-2xl">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h2 className="text-2xl text-foreground mb-2 font-heading">Create Your Account</h2>
+            <p className="text-muted-foreground">Join us and start your adventure</p>
+          </div>
 
         {/* Registration Form */}
         <div className="bg-card border border-border p-6">
@@ -306,5 +304,6 @@ export default function RegisterPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

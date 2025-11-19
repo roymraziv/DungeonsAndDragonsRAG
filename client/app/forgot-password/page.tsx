@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Mail } from 'lucide-react';
+import { Header } from '@/components/layout/Header';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -30,23 +31,20 @@ export default function ForgotPasswordPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="w-full max-w-md">
-          {/* Success Message */}
-          <div className="text-center mb-8">
-            <Link href="/" className="inline-block mb-4">
-              <h1 className="text-3xl font-bold text-foreground font-heading">
-                D&D 2e RAG
-              </h1>
-            </Link>
-            <div className="w-16 h-16 bg-primary/10 border border-primary rounded-sm mx-auto mb-4 flex items-center justify-center">
-              <Mail className="w-8 h-8 text-primary" />
+      <>
+        <Header />
+        <div className="min-h-screen bg-background flex items-center justify-center p-4 pt-24">
+          <div className="w-full max-w-md">
+            {/* Success Message */}
+            <div className="text-center mb-8">
+              <div className="w-16 h-16 bg-primary/10 border border-primary rounded-sm mx-auto mb-4 flex items-center justify-center">
+                <Mail className="w-8 h-8 text-primary" />
+              </div>
+              <h2 className="text-xl text-foreground mb-2 font-heading">Check Your Email</h2>
+              <p className="text-muted-foreground">
+                If an account exists for <strong className="text-foreground">{email}</strong>, you will receive password reset instructions shortly.
+              </p>
             </div>
-            <h2 className="text-xl text-foreground mb-2">Check Your Email</h2>
-            <p className="text-muted-foreground">
-              If an account exists for <strong className="text-foreground">{email}</strong>, you will receive password reset instructions shortly.
-            </p>
-          </div>
 
           <div className="bg-card border border-border p-6">
             <div className="space-y-4">
@@ -86,24 +84,22 @@ export default function ForgotPasswordPage() {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block mb-4">
-            <h1 className="text-3xl font-bold text-foreground font-heading">
-              D&D 2e RAG
-            </h1>
-          </Link>
-          <h2 className="text-xl text-foreground mb-2">Reset Your Password</h2>
-          <p className="text-muted-foreground">
-            Enter your email address and we'll send you instructions to reset your password
-          </p>
-        </div>
+    <>
+      <Header />
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 pt-24">
+        <div className="w-full max-w-md">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h2 className="text-2xl text-foreground mb-2 font-heading">Reset Your Password</h2>
+            <p className="text-muted-foreground">
+              Enter your email address and we'll send you instructions to reset your password
+            </p>
+          </div>
 
         {/* Reset Form */}
         <div className="bg-card border border-border p-6">
@@ -166,5 +162,6 @@ export default function ForgotPasswordPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

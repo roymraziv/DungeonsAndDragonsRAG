@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { LogIn } from 'lucide-react';
+import { Header } from '@/components/layout/Header';
 
 export default function LoginPage() {
   const [formData, setFormData] = useState({
@@ -38,18 +39,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block mb-4">
-            <h1 className="text-3xl font-bold text-foreground font-heading">
-              D&D 2e RAG
-            </h1>
-          </Link>
-          <h2 className="text-xl text-foreground mb-2">Welcome Back</h2>
-          <p className="text-muted-foreground">Sign in to continue your adventure</p>
-        </div>
+    <>
+      <Header />
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 pt-24">
+        <div className="w-full max-w-md">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h2 className="text-2xl text-foreground mb-2 font-heading">Welcome Back</h2>
+            <p className="text-muted-foreground">Sign in to continue your adventure</p>
+          </div>
 
         {/* Login Form */}
         <div className="bg-card border border-border p-6">
@@ -174,5 +172,6 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

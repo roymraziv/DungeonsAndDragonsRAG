@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import type { Chat } from '@/lib/types';
+import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/sidebar/Sidebar';
 import { ChatInterface } from '@/components/chat/ChatInterface';
 
@@ -99,48 +100,42 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      <Sidebar
-        chats={chats}
-        activeChatId={activeChatId}
-        onNewChat={handleNewChat}
-        onSelectChat={handleSelectChat}
-        onDeleteChat={handleDeleteChat}
-        onRenameChat={handleRenameChat}
-      />
+    <>
+      <Header />
+      <div className="flex h-screen overflow-hidden bg-background pt-16">
+        <Sidebar
+          chats={chats}
+          activeChatId={activeChatId}
+          onNewChat={handleNewChat}
+          onSelectChat={handleSelectChat}
+          onDeleteChat={handleDeleteChat}
+          onRenameChat={handleRenameChat}
+        />
 
-      <main className="flex-1 flex flex-col">
-        {/* Header */}
-        <header className="h-14 border-b border-border flex items-center px-6">
-          <h1 className="text-lg font-semibold text-foreground">
-            {activeChatId
-              ? chats.find((c) => c.id === activeChatId)?.title || 'Chat'
-              : 'D&D 2nd Edition RAG'}
-          </h1>
-        </header>
-
-        {/* Chat Interface */}
-        {activeChatId ? (
-          <ChatInterface chatId={activeChatId} />
-        ) : (
-          <div className="flex-1 flex items-center justify-center">
-            <div className="text-center">
-              <h2 className="text-2xl font-bold text-foreground mb-4">
-                Welcome to D&D 2e RAG
-              </h2>
-              <p className="text-muted-foreground mb-6">
-                Start a new chat to begin querying D&D 2nd Edition content
-              </p>
-              <button
-                onClick={handleNewChat}
-                className="px-6 py-3 bg-primary hover:bg-primary/80 text-primary-foreground transition-colors"
-              >
-                Start New Chat
-              </button>
+        <main className="flex-1 flex flex-col">
+          {/* Chat Interface */}
+          {activeChatId ? (
+            <ChatInterface chatId={activeChatId} />
+          ) : (
+            <div className="flex-1 flex items-center justify-center">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-foreground mb-4">
+                  Welcome to Roy's AD&D RAG AI
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  Start a new chat to begin querying Advanced Dungeons & Dragons 2nd Edition content
+                </p>
+                <button
+                  onClick={handleNewChat}
+                  className="px-6 py-3 bg-primary hover:bg-primary/80 text-primary-foreground transition-colors"
+                >
+                  Start New Chat
+                </button>
+              </div>
             </div>
-          </div>
-        )}
-      </main>
-    </div>
+          )}
+        </main>
+      </div>
+    </>
   );
 }

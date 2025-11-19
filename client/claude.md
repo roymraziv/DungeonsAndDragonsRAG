@@ -163,7 +163,7 @@ Build a ChatGPT/Claude-style conversational interface for querying D&D 2nd Editi
 
 ## File Structure
 ```
-src/
+client/
 ├── app/
 │   ├── layout.tsx              # Root layout with providers
 │   ├── page.tsx                # Main chat interface
@@ -224,9 +224,10 @@ src/
 1. Initialize Next.js 14 with TypeScript
 2. Install dependencies:
 ```bash
-   npm install tailwindcss @auth/nextauth next-auth better-sqlite3
+   npm npm install tailwindcss next-auth better-sqlite3
    npm install @types/better-sqlite3 -D
-   npm install shadcn/ui lucide-react clsx tailwind-merge
+   npm install lucide-react clsx tailwind-merge
+   npx shadcn-ui@latest init
 ```
 3. Configure Tailwind with custom dark fantasy theme
 4. Set up medieval fonts (Google Fonts or local):
